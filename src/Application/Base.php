@@ -9,7 +9,7 @@ use Neuron\Data\Settings\SettingManager;
 use Neuron\Data\Settings\Source\Env;
 use Neuron\Data\Settings\Source\ISettingSource;
 use Neuron\Log;
-use Neuron\Log\ILogger;
+use Neuron\Log\RunLevel;
 use Neuron\Log\Logger;
 use Neuron\Patterns\Registry;
 use Neuron\Util;
@@ -149,7 +149,7 @@ abstract class Base implements IApplication
 			);
 		}
 
-		$defaultLog->setRunLevel( $this->getSetting( 'logging', 'level' ) ?? (int)ILogger::DEBUG );
+		$defaultLog->setRunLevel( $this->getSetting( 'logging', 'level' ) ?? RunLevel::DEBUG );
 
 		$log->logger->addLog( $defaultLog );
 
